@@ -64,7 +64,10 @@ input.num,select.sel{width:100%;font-size:1rem;padding:10px;border-radius:10px;b
 .fb.good{background:var(--ok-soft);color:var(--ok)}
 .fb.bad{background:var(--ko-soft);color:var(--ko)}
 .fb.info{background:var(--warn-soft);color:var(--warn)}
-.fb .ans{color:var(--text);margin-top:4px}
+.fb .ans{color:var(--text);margin-top:4px;white-space:pre-wrap}
+.fb.mine{background:var(--accent-soft);color:var(--accent)}
+textarea.txt{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);resize:vertical;min-height:80px}
+textarea.txt:focus,input.num:focus{outline:2px solid var(--accent);outline-offset:1px}
 .badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .badge.good{background:var(--ok-soft);color:var(--ok)}.badge.bad{background:var(--ko-soft);color:var(--ko)}
 .fiche h2{font-size:1.1rem;margin:0 0 8px;color:var(--accent)}
@@ -416,8 +419,10 @@ function qHTML(q){
     if(r)h+=fb(r.pts===1,q.e,`${String(q.v).replace(".",",")} ${q.u}`);
     else h+=`<div class="actions"><button class="btn" data-check="${q.id}">Valider</button></div>`;
   }else if(q.t==="open"){
-    if(!S["show-"+q.id]&&!r)h+=`<div class="actions"><button class="btn ghost" data-show="${q.id}">Voir la correction</button></div>`;
-    else{h+=`<div class="fb info"><b>Correction</b><div class="ans">${esc(q.a)}</div></div>`;
+    const mine=S["txt-"+q.id]||"";
+    if(!S["show-"+q.id]&&!r)h+=`<textarea class="txt" data-t="${q.id}" rows="3" placeholder="Écrivez votre réponse ici…">${esc(mine)}</textarea><div class="actions"><button class="btn" data-show="${q.id}">Corriger</button></div>`;
+    else{if(mine.trim())h+=`<div class="fb mine"><b>Ma réponse</b><div class="ans">${esc(mine)}</div></div>`;
+      h+=`<div class="fb info"><b>Correction</b><div class="ans">${esc(q.a)}</div></div>`;
       if(!r)h+=`<div class="actions"><span style="flex-basis:100%;font-size:.88rem;color:var(--muted)">Ma réponse était :</span><button class="btn ok" data-self="${q.id}" data-v="1">Juste</button><button class="btn" style="background:var(--warn)" data-self="${q.id}" data-v="0.5">À moitié</button><button class="btn ko" data-self="${q.id}" data-v="0">Fausse</button></div>`}
   }
   if(r)h+=`<div class="actions"><button class="btn ghost" data-reset="${q.id}">Recommencer</button></div>`;
@@ -465,12 +470,14 @@ app.addEventListener("click",e=>{
     else if(q.t==="num"){const raw=document.querySelector(`input[data-n="${q.id}"]`).value.replace(",",".").replace(/[^\d.\-]/g,"");
       if(raw===""){alert("Entrez une valeur.");return}const v=parseFloat(raw);S[q.id]={v,pts:Math.abs(v-q.v)<0.001?1:0}}
     delete pending[q.id];save();rerender(q.id);return}
-  if(b.dataset.show){S["show-"+b.dataset.show]=1;save();rerender(b.dataset.show);return}
+  if(b.dataset.show){const id=b.dataset.show;const ta=document.querySelector(`textarea[data-t="${id}"]`);
+    if(ta)S["txt-"+id]=ta.value;S["show-"+id]=1;save();rerender(id);return}
   if(b.dataset.self){const id=b.dataset.self;S[id]={v:"self",pts:+b.dataset.v};save();rerender(id);return}
-  if(b.dataset.reset){const id=b.dataset.reset;delete S[id];delete S["show-"+id];delete pending[id];save();rerender(id);return}
+  if(b.dataset.reset){const id=b.dataset.reset;delete S[id];delete S["show-"+id];delete S["txt-"+id];delete pending[id];save();rerender(id);return}
   if(b.id==="toErr"){tab="quiz";filter="err";render();window.scrollTo(0,0);return}
   if(b.id==="resetAll"){if(confirm("Effacer toute la progression ?")){S={};save();render()}return}
 });
+app.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.t){S["txt-"+t.dataset.t]=t.value;save()}});
 document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.tab;render();window.scrollTo(0,0)});
 function setTheme(t){document.documentElement.dataset.theme=t;document.getElementById("theme").textContent=t==="dark"?"☀":"☾";
   document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#18202a":"#ffffff";try{localStorage.setItem(KEY+"-theme",t)}catch(e){}}
