@@ -444,7 +444,7 @@ function render(){
   }
 }
 const byId=id=>Q.find(q=>q.id===id);
-function rerender(id){const el=document.getElementById("c-"+id);const q=byId(id);if(el&&!(filter==="err")){el.outerHTML=qHTML(q);updScore()}else render()}
+function rerender(id){const y=window.scrollY;const el=document.getElementById("c-"+id);const top=el?el.getBoundingClientRect().top:0;render();const el2=document.getElementById("c-"+id);window.scrollTo(0,el2?y+el2.getBoundingClientRect().top-top:y)}
 const pending={};
 
 app.addEventListener("click",e=>{
