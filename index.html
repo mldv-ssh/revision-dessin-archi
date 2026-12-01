@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Révision Dessin Architectural</title>
+<meta name="description" content="Fiches et quiz corrigé : normalisation du tracé et dessin architectural.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f4f6f9;--card:#ffffff;--text:#1b2430;--muted:#5d6b7c;--line:#dde3ea;
+  --accent:#1f5fa8;--accent-soft:#e6eff9;--ok:#1d7a46;--ok-soft:#e3f4ea;--ko:#b3261e;--ko-soft:#fbe9e7;
+  --warn:#8a5a00;--warn-soft:#fff4dc;--radius:14px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f141b;--card:#18202a;--text:#e6ebf1;--muted:#9aa7b6;--line:#2a3542;
+  --accent:#6aa5ec;--accent-soft:#1c2c40;--ok:#5cc98a;--ok-soft:#173225;--ko:#f08a80;--ko-soft:#3a1d1b;
+  --warn:#f0c060;--warn-soft:#3a2f14;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px calc(10px) 16px;padding-top:calc(10px + env(safe-area-inset-top))}
+.top{display:flex;align-items:center;gap:10px;max-width:820px;margin:0 auto}
+.top h1{font-size:1.05rem;margin:0;flex:1;line-height:1.2}
+.top h1 small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.score{font-weight:700;color:var(--accent);font-size:.95rem;white-space:nowrap}
+nav.tabs{display:flex;gap:6px;max-width:820px;margin:10px auto 0}
+nav.tabs button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:9px 6px;border-radius:10px;font-weight:600;font-size:.9rem}
+nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:0 -16px 12px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-size:.85rem}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:1rem}
+.meta{color:var(--muted);font-size:.8rem;margin-bottom:8px}
+.q{margin:0 0 10px;font-weight:500}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:11px 12px;margin:6px 0;font-size:.95rem}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.vf{border-top:1px solid var(--line);padding:10px 0}
+.vf:first-of-type{border-top:0}
+.vf p{margin:0 0 6px}
+.vfb{display:flex;gap:8px}
+.vfb button{flex:1;margin:0}
+input.num,select.sel{width:100%;font-size:1rem;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.row label{flex:1;font-size:.92rem}
+.row select{flex:1}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:.92rem}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn.ok{background:var(--ok)}.btn.ko{background:var(--ko)}
+.fb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:.93rem}
+.fb.good{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--ko-soft);color:var(--ko)}
+.fb.info{background:var(--warn-soft);color:var(--warn)}
+.fb .ans{color:var(--text);margin-top:4px}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.badge.good{background:var(--ok-soft);color:var(--ok)}.badge.bad{background:var(--ko-soft);color:var(--ko)}
+.fiche h2{font-size:1.1rem;margin:0 0 8px;color:var(--accent)}
+.fiche ul{margin:6px 0;padding-left:20px}.fiche li{margin:4px 0}
+.fiche table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+.fiche th,.fiche td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.fiche th{background:var(--accent-soft)}
+.tip{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:.9rem;margin-top:8px}
+.formula{font-family:ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:inline-block;margin:4px 0}
+.summary{text-align:center}
+.summary .big{font-size:2.4rem;font-weight:800;color:var(--accent);margin:4px 0}
+.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.svgbox{display:flex;justify-content:center;margin:8px 0}
+.svgbox svg{max-width:100%;height:auto}
+footer{color:var(--muted);text-align:center;font-size:.8rem;padding:10px 16px 30px}
+@media (min-width:700px){.vfb{max-width:320px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Dessin architectural<small>Normalisation du tracé — révision</small></h1>
+    <div class="score" id="score">0 / 0</div>
+  </div>
+  <nav class="tabs">
+    <button data-tab="quiz" class="on">Quiz</button>
+    <button data-tab="fiches">Fiches</button>
+    <button data-tab="bilan">Bilan</button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>Révision d'après l'évaluation « Normalisation du tracé et dessin architectural ». Progression enregistrée sur cet appareil.</footer>
+
+<script>
+/* ======================= CONTENU ======================= */
+const PARTIES = {
+  1:"Connaissances et vocabulaire",
+  2:"Calculs et applications",
+  3:"Lecture et analyse graphique",
+  4:"Raisonnement et synthèse",
+  5:"Échelles de plans",
+  6:"Types de traits",
+  7:"Niveaux et nus",
+  8:"Orientation"
+};
+
+const COMPASS = `<div class="svgbox"><svg width="120" height="120" viewBox="0 0 120 120" aria-label="Rose des vents : N en haut, S en bas, E à droite, O à gauche"><g fill="none" stroke="currentColor" stroke-width="2"><line x1="60" y1="18" x2="60" y2="102"/><line x1="18" y1="60" x2="102" y2="60"/></g><polygon points="60,14 66,60 54,60" fill="currentColor"/><g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle"><text x="60" y="12">N</text><text x="60" y="118">S</text><text x="110" y="65">E</text><text x="10" y="65">O</text></g></svg></div>`;
+
+const Q = [
+/* ---------- PARTIE 1 ---------- */
+{id:"1-1",p:1,ex:"Exercice 1.1",t:"qcm",q:"Que signifie une échelle de 1/50 ?",
+ o:["Le dessin est 50 fois plus grand que la réalité.","Le dessin est 50 fois plus petit que la réalité.","1 cm sur le dessin représente 1 m dans la réalité.","Le dessin est à taille réelle."],a:1,
+ e:"1/50 : 1 unité sur le dessin = 50 unités en vrai. Le dessin est donc 50 fois PLUS PETIT (1 cm = 50 cm)."},
+{id:"1-2",p:1,ex:"Exercice 1.2",t:"qcm",q:"Quel document représente un bâtiment comme si l'on regardait à travers une partie coupée de celui-ci ?",
+ o:["Une vue de façade.","Une esquisse.","Une coupe.","Un plan de masse."],a:2,
+ e:"La coupe : on tranche fictivement le bâtiment par un plan vertical et on dessine ce qui est coupé + ce qu'on voit au-delà. Une façade est une vue extérieure, sans rien couper."},
+{id:"1-3",p:1,ex:"Exercice 1.3",t:"qcm",q:"Quel élément correspond à la profondeur horizontale d'une marche d'escalier ?",
+ o:["L'emmarchement.","Le giron.","La contremarche.","L'échappée."],a:1,
+ e:"Giron = profondeur horizontale de la marche. Emmarchement = largeur de l'escalier. Contremarche = partie verticale. Échappée = hauteur libre au-dessus des marches."},
+{id:"1-4",p:1,ex:"Exercice 1.4",t:"qcm",q:"À quoi sert principalement le cartouche d'un plan ?",
+ o:["À représenter les ombres portées.","À décorer le dessin.","À identifier le document et ses informations principales.","À indiquer uniquement les dimensions des murs."],a:2,
+ e:"Le cartouche est la « carte d'identité » du plan : titre, client, adresse, échelle, date, n° de plan, dessinateur…"},
+{id:"2",p:1,ex:"Exercice 2",t:"vf",q:"Indiquez VRAI ou FAUX.",
+ s:[
+  ["Le cartouche se trouve généralement en bas à droite du plan.",true,"Oui, en bas à droite : il reste visible quand le plan est plié au format A4."],
+  ["Une échelle 1/100 permet un dessin plus grand que 1/50.",false,"Faux : 1/100 (1 cm = 1 m) donne un dessin 2 fois plus PETIT que 1/50 (1 cm = 50 cm)."],
+  ["Une ligne de foulée représente la trajectoire théorique de déplacement dans un escalier.",true,"Oui : c'est le chemin suivi par une personne qui monte, avec une flèche dans le sens de la montée."],
+  ["Les ombres portées normalisées partent vers le bas à droite lorsque la lumière vient du haut à gauche.",true,"Convention : lumière venant du haut à gauche à 45°, donc ombres projetées vers le bas à droite."],
+  ["Le niveau est exprimé en m (mètre).",true,"Oui, en mètres avec 2 décimales : +2,80 ; ±0,00 ; −0,15."],
+  ["Le cadre d'un plan doit être placé directement au bord de la feuille, sans marge.",false,"Faux : on laisse une marge entre le bord de la feuille et le cadre."]
+ ]},
+{id:"3-1",p:1,ex:"Exercice 3.1",t:"open",q:"Quelle est la différence entre une esquisse et un croquis ?",
+ a:"Le croquis est un dessin rapide à main levée, aux proportions approximatives, pour noter une idée ou relever un existant. L'esquisse est une première étude du projet, plus construite : les proportions sont respectées (souvent proche de l'échelle) et elle prépare les plans."},
+{id:"3-2",p:1,ex:"Exercice 3.2",t:"open",q:"À quoi sert la flèche du Nord sur un plan ?",
+ a:"Elle indique l'orientation géographique du bâtiment : on se repère, et on comprend son exposition au soleil (pièces au sud, ombres, vents)."},
+{id:"3-3",p:1,ex:"Exercice 3.3",t:"open",q:"Que signifie le sigle PEO ?",
+ a:"Plan d'Exécution des Ouvrages."},
+
+/* ---------- PARTIE 2 ---------- */
+{id:"4-1",p:2,ex:"Exercice 4.1",t:"num",q:"Une pièce mesure 5 m en réalité. À l'échelle 1/50, quelle longueur dessine-t-on sur le plan ? (en cm)",
+ v:10,u:"cm",e:"5 m = 500 cm → 500 ÷ 50 = 10 cm."},
+{id:"4-2",p:2,ex:"Exercice 4.2",t:"num",q:"Même pièce de 5 m. À l'échelle 1/100, quelle longueur dessine-t-on ? (en cm)",
+ v:5,u:"cm",e:"500 cm ÷ 100 = 5 cm."},
+{id:"5-1",p:2,ex:"Exercice 5.1",t:"open",q:"Quel est l'objectif du pliage d'un grand plan destiné à être transporté ou classé ?",
+ a:"Ramener le plan à un format pratique (A4) pour le ranger dans un classeur ou le transporter, tout en laissant le cartouche visible à l'extérieur pour identifier le plan sans le déplier."},
+{id:"5-2",p:2,ex:"Exercice 5.2",t:"qcm",q:"Quel format doit-on obtenir selon le principe de pliage présenté ?",
+ o:["A0","A1","A3","A4"],a:3,e:"On plie toujours au format A4 (21 × 29,7 cm), cartouche visible."},
+{id:"6-1",p:2,ex:"Exercice 6.1",t:"num",q:"Niveau fini du RDC = ±0,00 m. Hauteur sous plafond = 2,60 m, épaisseur du plancher supérieur = 0,20 m. Quel est le niveau du plancher supérieur ? (en m)",
+ v:2.80,u:"m",e:"0,00 + 2,60 + 0,20 = +2,80 m."},
+{id:"6-2",p:2,ex:"Exercice 6.2",t:"qcm",q:"Dans quelle unité doit-on exprimer ce niveau ?",
+ o:["En centimètres","En millimètres","En mètres","Sans unité"],a:2,e:"Les niveaux s'expriment en mètres, avec 2 décimales : +2,80."},
+{id:"7-1",p:2,ex:"Exercice 7.1",t:"num",q:"Une façade : 4,20 m + 3,80 m + 2,00 m. Longueur totale ? (en m)",
+ v:10,u:"m",e:"4,20 + 3,80 + 2,00 = 10,00 m."},
+{id:"7-2",p:2,ex:"Exercice 7.2",t:"qcm",q:"Où place-t-on généralement la cote totale par rapport aux cotes détaillées ?",
+ o:["À l'intérieur du plan, sur les murs","Plus à l'extérieur, au-delà des cotes détaillées","Mélangée avec les cotes détaillées","Dans le cartouche"],a:1,
+ e:"Du plus petit au plus grand en s'éloignant du dessin : cotes détaillées près du bâtiment, cote totale à l'extérieur."},
+{id:"8-1",p:2,ex:"Exercice 8.1",t:"num",q:"Un escalier franchit 2,80 m avec 16 hauteurs de marche identiques. Hauteur d'une marche ? (en cm)",
+ v:17.5,u:"cm",e:"2,80 m = 280 cm → 280 ÷ 16 = 17,5 cm."},
+{id:"8-2",p:2,ex:"Exercice 8.2",t:"open",q:"Citez deux autres informations importantes à faire figurer sur le plan de cet escalier.",
+ a:"Au choix : le giron, l'emmarchement (largeur), la ligne de foulée avec la flèche du sens de montée, la numérotation des marches, le nombre de marches, les niveaux de départ et d'arrivée."},
+
+/* ---------- PARTIE 3 ---------- */
+{id:"9-1",p:3,ex:"Exercice 9.1",t:"qcm",q:"Sur un plan où le Nord est orienté vers le haut, où se trouvent le Sud et l'Est ?",fig:COMPASS,
+ o:["Sud en haut, Est à gauche","Sud en bas, Est à droite","Sud à droite, Est en bas","Sud en bas, Est à gauche"],a:1,
+ e:"N en haut → S en bas, E à droite, O à gauche (dans le sens des aiguilles d'une montre : N, E, S, O)."},
+{id:"9-2",p:3,ex:"Exercice 9.2",t:"open",q:"Ombres portées : précisez la direction de la lumière et celle des ombres selon la convention.",
+ a:"La lumière vient du haut à gauche, à 45°. Les ombres sont projetées vers le bas à droite (à 45°)."},
+{id:"9-3",p:3,ex:"Exercice 9.3",t:"open",q:"Citez trois informations ou indications graphiques pour comprendre un escalier sur un plan technique.",
+ a:"La ligne de foulée avec la flèche du sens de montée ; la numérotation des marches ; le giron et la hauteur de marche (ou nombre de marches) ; les niveaux de départ et d'arrivée ; la ligne de coupe (escalier coupé au-dessus du plan de coupe)."},
+{id:"9-4",p:3,ex:"Exercice 9.4",t:"open",q:"Pourquoi ne faut-il pas confondre les lignes de cote avec les murs ou les cloisons ? Les cotations du schéma vous semblent-elles normées ?",
+ a:"Les murs et cloisons coupés sont en trait continu FORT ; les lignes de cote en trait continu FIN, placées à l'extérieur du dessin avec des lignes d'attache. Si on les confond, on lit mal le plan. Sur le schéma, la cotation n'est pas normée : cotes mal alignées ou chevauchées, cotes placées dans le dessin, pas d'organisation détail → total vers l'extérieur."},
+{id:"9-5",p:3,ex:"Exercice 9.5",t:"open",q:"Citez quatre informations que l'on retrouve dans le cartouche d'un plan.",
+ a:"Titre/nature du plan, nom du client (maître d'ouvrage), adresse du chantier, échelle, date, numéro du plan / indice, nom du dessinateur ou de l'entreprise, format."},
+{id:"10",p:3,ex:"Exercice 10",t:"match",q:"Associez chaque élément au type de trait attendu.",
+ choices:["Trait continu fort","Trait continu fort renforcé","Trait continu fin","Trait mixte fin","Trait mixte fort"],
+ s:[["Cloison coupée",0],["Porte-fenêtre",2],["Axe",3],["Linteau situé au-dessus du plan de coupe",4],["Mur porteur",1],["Ligne de cote",2]],
+ e:"Correction de l'évaluation : le mur porteur est en trait FORT RENFORCÉ (plus épais que la cloison) ; le linteau au-dessus du plan de coupe en trait MIXTE FORT."},
+{id:"11-1",p:3,ex:"Exercice 11.1",t:"open",q:"Quelle est la différence entre une vue et une coupe ?",
+ a:"Une vue montre l'objet de l'extérieur, tel qu'on le voit, sans rien couper. Une coupe tranche fictivement l'objet par un plan : on dessine les éléments coupés (trait fort) et ce qu'on voit au-delà (trait fin)."},
+{id:"11-2",p:3,ex:"Exercice 11.2",t:"qcm",q:"Sur une coupe, comment représente-t-on un élément traversé par le plan de coupe, par rapport à un élément visible non coupé ?",
+ o:["Coupé : trait mixte fort / vu : trait continu fin","Coupé : trait continu fort / vu : trait continu fin","Coupé : trait continu fin / vu : trait continu fort","Les deux avec le même trait"],a:1,
+ e:"Élément coupé = trait continu FORT. Élément vu = trait continu FIN."},
+{id:"11-3",p:3,ex:"Exercice 11.3",t:"qcm",q:"Sur un plan d'aménagement colorimétrique, où place-t-on la source lumineuse et où va l'ombre ?",
+ o:["Lumière à l'Est, ombre vers l'Ouest","Lumière en haut à gauche, ombre vers le bas à droite","Lumière en bas à droite, ombre vers le haut à gauche","Lumière au-dessus, pas d'ombre"],a:1,
+ e:"Erreur fréquente : ce n'est pas lié aux points cardinaux. Convention : lumière en haut à gauche (45°), ombre en bas à droite."},
+
+/* ---------- PARTIE 4 ---------- */
+{id:"12",p:4,ex:"Exercice 12",t:"open",q:"Un plan présente ces problèmes : le Nord n'est pas indiqué ; portes et cloisons ont la même épaisseur de trait ; le cartouche n'a ni échelle ni date ; les cotes sont tracées directement sur les murs. Proposez les corrections.",
+ a:"1) Ajouter la flèche du Nord. 2) Hiérarchiser les traits : cloisons coupées en continu fort, portes/menuiseries en continu fin. 3) Compléter le cartouche avec l'échelle et la date (et les autres infos). 4) Placer les cotes à l'extérieur des murs, en trait fin, avec lignes d'attache, du détail vers le total."},
+
+/* ---------- PARTIE 5 ---------- */
+{id:"14",p:5,ex:"Exercice 14",t:"qcm",q:"Sur un plan à 1/50, que représente 1 cm mesuré sur le dessin ?",
+ o:["5 cm","50 cm","1 m","5 m"],a:1,e:"1 cm × 50 = 50 cm."},
+{id:"15",p:5,ex:"Exercice 15",t:"vf",q:"Vrai ou faux ?",
+ s:[
+  ["À l'échelle 1/100, 1 cm sur le plan représente 1 m dans la réalité.",true,"1 cm × 100 = 100 cm = 1 m."],
+  ["Un plan à 1/20 est plus détaillé qu'un plan à 1/100.",true,"1/20 : dessin 5 fois plus grand qu'à 1/100, donc plus de détails."],
+  ["À 1/50, les dimensions du dessin sont 50 fois plus grandes que dans la réalité.",false,"Faux : 50 fois plus PETITES."],
+  ["Plus le dénominateur de l'échelle est petit, plus la représentation est grande.",true,"1/20 > 1/50 > 1/100 : petit dénominateur = grand dessin."]
+ ]},
+{id:"16-a",p:5,ex:"Exercice 16.a",t:"num",q:"Une cloison mesure 4 m. Longueur sur un plan à 1/50 ? (en cm)",
+ v:8,u:"cm",e:"4 m = 400 cm → 400 ÷ 50 = 8 cm. (Erreur à éviter : multiplier ! 4 × 50 = 200 m est faux.)"},
+{id:"16-b",p:5,ex:"Exercice 16.b",t:"num",q:"Même cloison de 4 m. Longueur sur un plan à 1/100 ? (en cm)",
+ v:4,u:"cm",e:"400 cm ÷ 100 = 4 cm. Réel → plan : on DIVISE ; plan → réel : on MULTIPLIE."},
+{id:"17",p:5,ex:"Exercice 17",t:"qcm",q:"Pour représenter précisément l'aménagement d'une petite salle de bains (sanitaires, meubles, équipements), quelle échelle est la plus adaptée ?",
+ o:["1/500","1/200","1/50","1/1000"],a:2,e:"1/50 : assez grand pour voir les sanitaires et le mobilier."},
+{id:"18",p:5,ex:"Exercice 18",t:"open",q:"Expliquez avec vos mots la différence entre une représentation à 1/50 et à 1/100.",
+ a:"À 1/50, 1 cm = 50 cm : le dessin est 50 fois plus petit que la réalité, mais 2 fois plus grand qu'à 1/100, donc on peut montrer plus de détails. À 1/100, 1 cm = 1 m : le dessin est 100 fois plus petit, moins détaillé, mais on peut représenter une plus grande surface sur la feuille."},
+{id:"19-a",p:5,ex:"Exercice 19.a",t:"num",q:"Sur un plan à 1/50, une pièce mesure 8 cm. Longueur réelle en centimètres ?",
+ v:400,u:"cm",e:"Plan → réel : on multiplie. 8 × 50 = 400 cm."},
+{id:"19-b",p:5,ex:"Exercice 19.b",t:"num",q:"Convertissez cette longueur en mètres.",
+ v:4,u:"m",e:"400 cm ÷ 100 = 4 m."},
+{id:"20-a",p:5,ex:"Exercice 20.a",t:"qcm",q:"Plan A à 1/50, plan B à 1/100 (même séjour). Sur quel plan les détails seront-ils les plus lisibles ?",
+ o:["Plan A (1/50)","Plan B (1/100)"],a:0,e:"1/50 = dessin plus grand → plus lisible."},
+{id:"20-b",p:5,ex:"Exercice 20.b",t:"qcm",q:"Lequel permet de représenter une surface plus grande sur une même feuille ?",
+ o:["Plan A (1/50)","Plan B (1/100)"],a:1,e:"1/100 = dessin plus petit → plus de surface sur la même feuille."},
+
+/* ---------- PARTIE 6 ---------- */
+{id:"21",p:6,ex:"Exercice 21",t:"qcm",q:"Quel type de trait pour un élément coupé par le plan de coupe, comme une cloison coupée ?",
+ o:["Un trait continu fort","Un trait continu fin","Un trait mixte fin","Un trait interrompu fin"],a:0,e:"Coupé = continu FORT. (Le mixte fin sert aux axes.)"},
+{id:"22",p:6,ex:"Exercice 22",t:"match",q:"Associez chaque élément au type de trait.",
+ choices:["Trait mixte fin","Trait continu fort","Trait continu fin"],
+ s:[["Une cloison coupée",1],["Une ligne de cotation",2],["Un axe",0]],e:"Cloison coupée → continu fort ; cotation → continu fin ; axe → mixte fin."},
+{id:"23",p:6,ex:"Exercice 23",t:"vf",q:"Vrai ou faux ?",
+ s:[
+  ["Le trait continu fort permet de distinguer les éléments coupés.",true,""],
+  ["Tous les éléments d'un plan doivent être dessinés avec la même épaisseur de trait.",false,"Faux : on hiérarchise les épaisseurs pour la lisibilité."],
+  ["Le trait mixte peut servir à représenter un axe.",true,""],
+  ["L'épaisseur des traits participe à la lisibilité du dessin architectural.",true,""]
+ ]},
+{id:"24",p:6,ex:"Exercice 24",t:"qcm",q:"Quel type de trait pour une ligne de cotation ?",
+ o:["Trait continu fort","Trait continu fin","Trait mixte fort","Trait double continu fort"],a:1,e:"Cotation = continu FIN."},
+{id:"25",p:6,ex:"Exercice 25",t:"open",q:"Pourquoi est-il important de différencier les épaisseurs et les types de traits ? Donnez deux raisons.",
+ a:"1) Lisibilité : on distingue tout de suite ce qui est coupé (fort) de ce qui est vu (fin), les axes, les cotes. 2) Éviter les erreurs d'interprétation sur le chantier : tout le monde lit le plan de la même façon grâce aux conventions (normes)."},
+{id:"26",p:6,ex:"Exercice 26",t:"open",q:"Un plan : cloisons coupées en continu fin ; lignes de cotation en continu fort ; axes en mixte fin. Identifiez deux erreurs et leurs corrections.",
+ a:"Erreur 1 : cloisons coupées en continu fin → à dessiner en continu FORT. Erreur 2 : lignes de cotation en continu fort → à dessiner en continu FIN. (Les axes en mixte fin sont corrects.)"},
+{id:"27",p:6,ex:"Exercice 27",t:"match",q:"Indiquez le trait à utiliser pour chaque élément.",
+ choices:["Trait continu fort","Trait continu fin","Trait mixte fin"],
+ s:[["Une cloison coupée",0],["Une porte ou fenêtre vue en plan",1],["Un axe",2],["Une ligne de cotation",1]],e:""},
+
+/* ---------- PARTIE 7 ---------- */
+{id:"28",p:7,ex:"Exercice 28",t:"qcm",q:"À quoi sert principalement une indication de niveau sur un plan ?",
+ o:["À indiquer la couleur des murs","À préciser la hauteur ou l'altitude d'un point par rapport à une référence","À indiquer l'échelle du dessin","À représenter l'épaisseur des traits"],a:1,e:"Le niveau donne une altitude par rapport à la référence ±0,00."},
+{id:"29",p:7,ex:"Exercice 29",t:"vf",q:"Vrai ou faux ?",
+ s:[
+  ["Les indications de niveau permettent de comprendre les différences de hauteur entre plusieurs espaces.",true,""],
+  ["Le signe « + » devant une cote de niveau peut indiquer un niveau au-dessus du niveau de référence.",true,""],
+  ["Les niveaux peuvent être utiles pour comprendre les hauteurs de sols et de plafonds.",true,""],
+  ["Le niveau et l'échelle du plan désignent exactement la même chose.",false,"Faux : niveau = altitude ; échelle = rapport de réduction du dessin."]
+ ]},
+{id:"30-a",p:7,ex:"Exercice 30.a",t:"num",q:"Séjour à +0,00 m, terrasse à −0,15 m. Différence de hauteur entre les deux sols ? (en cm)",
+ v:15,u:"cm",e:"0,00 − (−0,15) = 0,15 m = 15 cm. Il faut donner la valeur chiffrée, pas seulement « plus bas »."},
+{id:"30-b",p:7,ex:"Exercice 30.b",t:"qcm",q:"Quel espace est le plus haut ?",
+ o:["Le séjour (+0,00)","La terrasse (−0,15)"],a:0,e:"0,00 > −0,15 : le séjour est 15 cm plus haut."},
+{id:"31",p:7,ex:"Exercice 31",t:"open",q:"Expliquez avec vos mots ce que signifie le terme « nu » en dessin architectural.",
+ a:"Le nu est la surface plane de référence d'un mur ou d'une façade (sa face « nue », sans saillies ni moulures). On mesure les saillies et retraits à partir du nu (ex. : « nu extérieur du mur »)."},
+{id:"32-a",p:7,ex:"Exercice 32.a",t:"num",q:"Sol fini à +0,00 m, hauteur sol fini → plafond fini 2,50 m. Niveau du plafond fini ? (en m)",
+ v:2.5,u:"m",e:"0,00 + 2,50 = +2,50 m."},
+{id:"32-b",p:7,ex:"Exercice 32.b",t:"qcm",q:"Quelle opération avez-vous réalisée ?",
+ o:["Une soustraction : 2,50 − 0,00","Une addition : 0,00 + 2,50","Une multiplication","Une division"],a:1,e:"On part du niveau de référence et on ajoute la hauteur : 0,00 + 2,50."},
+{id:"33-a",p:7,ex:"Exercice 33.a",t:"open",q:"Séjour +0,00 m ; salle de bains +0,12 m ; terrasse −0,15 m. Un élève dit que la terrasse est plus haute que le séjour car 15 > 0. Pourquoi a-t-il tort ?",
+ a:"Il oublie le signe « − » : −0,15 signifie 15 cm EN DESSOUS du niveau de référence. −0,15 est inférieur à 0, donc la terrasse est plus basse que le séjour."},
+{id:"33-b",p:7,ex:"Exercice 33.b",t:"qcm",q:"Classez les trois espaces du plus haut au plus bas.",
+ o:["Séjour → Salle de bains → Terrasse","Terrasse → Séjour → Salle de bains","Salle de bains → Séjour → Terrasse","Salle de bains → Terrasse → Séjour"],a:2,e:"+0,12 > 0,00 > −0,15."},
+
+/* ---------- PARTIE 8 ---------- */
+{id:"34",p:8,ex:"Exercice 34",t:"qcm",q:"Quel symbole indique l'orientation géographique sur un plan ?",
+ o:["Le cartouche","La flèche du nord","La ligne de cote","Le symbole de coupe"],a:1,e:""},
+{id:"35",p:8,ex:"Exercice 35",t:"qcm",q:"Si la flèche du nord pointe vers le haut de la feuille, où se trouve l'est ?",fig:COMPASS,
+ o:["À gauche","En bas","À droite","En haut"],a:2,e:"Astuce : « N-E-S-O » dans le sens des aiguilles d'une montre → l'Est est à droite."},
+{id:"36",p:8,ex:"Exercice 36",t:"qcm",q:"Pourquoi faut-il indiquer l'orientation géographique sur un plan ?",
+ o:["Pour connaître la surface exacte de la pièce","Pour se repérer et comprendre l'orientation du bâtiment","Pour connaître l'épaisseur des murs","Pour déterminer l'échelle du dessin"],a:1,e:""},
+{id:"37",p:8,ex:"Exercice 37",t:"vf",q:"Vrai ou faux ?",
+ s:[
+  ["Le soleil se lève à l'est.",true,""],
+  ["Le soleil se couche à l'ouest.",true,""],
+  ["La flèche du nord peut être orientée différemment sur chaque plan d'un même dossier sans raison particulière.",false,"Faux : on garde la même orientation sur tout le dossier."],
+  ["L'orientation géographique aide à comprendre l'exposition d'un bâtiment au soleil.",true,""]
+ ]},
+{id:"38",p:8,ex:"Exercice 38",t:"open",q:"Expliquez à quoi sert la flèche du nord sur un plan architectural.",
+ a:"Elle donne l'ORIENTATION du bâtiment : on se repère sur le terrain et on comprend l'exposition au soleil (ensoleillement des pièces, ombres)."},
+{id:"39",p:8,ex:"Exercice 39",t:"open",q:"Pourquoi est-il important de conserver le même symbole d'orientation dans l'ensemble d'un dossier de plans ?",
+ a:"Pour avoir un dossier HOMOGÈNE et cohérent : tous les plans se lisent de la même façon, on passe d'un plan à l'autre sans se perdre et on évite les erreurs d'interprétation."},
+{id:"40",p:8,ex:"Exercice 40",t:"open",q:"Citez les quatre directions géographiques principales.",
+ a:"Nord, Est, Sud, Ouest."}
+];
+
+/* ======================= FICHES ======================= */
+const FICHES = [
+{p:1,h:`<h2>Vocabulaire essentiel</h2>
+<table><tr><th>Terme</th><th>Définition</th></tr>
+<tr><td>Croquis</td><td>Dessin rapide à main levée, proportions approximatives.</td></tr>
+<tr><td>Esquisse</td><td>Première étude du projet, plus construite, proportions respectées.</td></tr>
+<tr><td>Coupe</td><td>Bâtiment tranché fictivement par un plan : on voit l'intérieur.</td></tr>
+<tr><td>Façade</td><td>Vue extérieure d'un côté du bâtiment, rien n'est coupé.</td></tr>
+<tr><td>Plan de masse</td><td>Bâtiment vu de dessus dans son terrain.</td></tr>
+<tr><td>Cartouche</td><td>Identité du plan, en bas à droite : titre, client, adresse, échelle, date, n° de plan, dessinateur.</td></tr>
+<tr><td>PEO</td><td>Plan d'Exécution des Ouvrages.</td></tr>
+<tr><td>Cadre</td><td>Toujours avec une marge par rapport au bord de la feuille.</td></tr></table>
+<h2>Escalier</h2>
+<ul><li><b>Giron</b> : profondeur horizontale d'une marche.</li>
+<li><b>Contremarche</b> : partie verticale (hauteur de marche).</li>
+<li><b>Emmarchement</b> : largeur de l'escalier.</li>
+<li><b>Échappée</b> : hauteur libre au-dessus des marches.</li>
+<li><b>Ligne de foulée</b> : trajectoire théorique de la personne, avec une flèche dans le sens de la montée.</li></ul>`},
+{p:2,h:`<h2>Calculs à savoir faire</h2>
+<p><b>Réel → plan</b> : on divise par l'échelle.<br><span class="formula">5 m = 500 cm → 500 ÷ 50 = 10 cm</span></p>
+<p><b>Plan → réel</b> : on multiplie.<br><span class="formula">8 cm × 50 = 400 cm = 4 m</span></p>
+<p><b>Niveau d'un plancher</b> : niveau du sol + hauteur sous plafond + épaisseur du plancher.<br><span class="formula">0,00 + 2,60 + 0,20 = +2,80 m</span></p>
+<p><b>Hauteur de marche</b> : hauteur totale ÷ nombre de marches.<br><span class="formula">280 cm ÷ 16 = 17,5 cm</span></p>
+<p><b>Cote totale</b> : somme des cotes détaillées, placée <b>plus à l'extérieur</b> qu'elles.</p>
+<p><b>Pliage</b> : on plie au format <b>A4</b>, cartouche visible.</p>
+<div class="tip">Toujours convertir d'abord en cm, puis écrire l'unité dans le résultat.</div>`},
+{p:3,h:`<h2>Lire un plan</h2>
+${COMPASS}
+<ul><li>Nord en haut → Sud en bas, <b>Est à droite</b>, Ouest à gauche.</li>
+<li><b>Ombres portées</b> : lumière du <b>haut à gauche</b> à 45°, ombres vers le <b>bas à droite</b>. Pas de lien avec les points cardinaux.</li>
+<li><b>Vue</b> : rien n'est coupé. <b>Coupe</b> : coupé = trait continu fort, vu au-delà = trait continu fin.</li>
+<li><b>Cotation</b> : en trait fin, à l'extérieur du dessin, du détail (près) au total (loin), avec des lignes d'attache.</li></ul>`},
+{p:4,h:`<h2>Les erreurs classiques d'un plan</h2>
+<table><tr><th>Problème</th><th>Correction</th></tr>
+<tr><td>Nord absent</td><td>Ajouter la flèche du Nord.</td></tr>
+<tr><td>Même épaisseur partout</td><td>Hiérarchiser : coupé fort, vu fin.</td></tr>
+<tr><td>Cartouche incomplet</td><td>Ajouter échelle, date, etc.</td></tr>
+<tr><td>Cotes sur les murs</td><td>Les sortir à l'extérieur, en trait fin.</td></tr></table>`},
+{p:5,h:`<h2>Échelles</h2>
+<table><tr><th>Échelle</th><th>1 cm sur le plan =</th><th>Usage</th></tr>
+<tr><td>1/20</td><td>20 cm</td><td>Détails</td></tr>
+<tr><td>1/50</td><td>50 cm</td><td>Aménagement, salle de bains</td></tr>
+<tr><td>1/100</td><td>1 m</td><td>Plan d'ensemble</td></tr>
+<tr><td>1/200, 1/500</td><td>2 m, 5 m</td><td>Plan de masse, situation</td></tr></table>
+<ul><li>1/50 = dessin 50 fois <b>plus petit</b> que la réalité.</li>
+<li><b>Plus le dénominateur est petit, plus le dessin est grand</b> et détaillé.</li>
+<li>1/50 est 2 fois plus grand que 1/100 ; 1/100 montre plus de surface sur une feuille.</li></ul>`},
+{p:6,h:`<h2>Types de traits</h2>
+<table><tr><th>Élément</th><th>Trait</th></tr>
+<tr><td>Mur porteur coupé</td><td>Continu fort renforcé</td></tr>
+<tr><td>Cloison coupée</td><td>Continu fort</td></tr>
+<tr><td>Porte, fenêtre, élément vu</td><td>Continu fin</td></tr>
+<tr><td>Ligne de cote</td><td>Continu fin</td></tr>
+<tr><td>Axe</td><td>Mixte fin</td></tr>
+<tr><td>Élément au-dessus du plan de coupe (linteau)</td><td>Mixte fort (d'après la correction)</td></tr></table>
+<div class="tip">Pourquoi ? Lisibilité + tout le monde lit le plan pareil, donc moins d'erreurs sur le chantier.</div>`},
+{p:7,h:`<h2>Niveaux et nus</h2>
+<ul><li>Niveau = altitude d'un point par rapport à la référence <b>±0,00</b> (en général le sol fini du RDC).</li>
+<li>En <b>mètres</b>, 2 décimales. « + » = au-dessus, « − » = en dessous.</li>
+<li>−0,15 est <b>plus bas</b> que 0,00 : attention au signe !</li>
+<li>Différence entre deux niveaux : on soustrait. <span class="formula">0,00 − (−0,15) = 0,15 m</span></li>
+<li><b>Nu</b> : surface plane de référence d'un mur ou d'une façade, sans saillies.</li>
+<li>Niveau ≠ échelle.</li></ul>`},
+{p:8,h:`<h2>Orientation</h2>
+<ul><li>4 directions : <b>Nord, Est, Sud, Ouest</b> (sens des aiguilles d'une montre).</li>
+<li>Le soleil se lève à l'<b>est</b> et se couche à l'<b>ouest</b>.</li>
+<li>La flèche du nord sert à se repérer et à comprendre l'<b>exposition au soleil</b>.</li>
+<li>Même symbole et même orientation sur <b>tous les plans</b> du dossier : dossier homogène.</li></ul>`}
+];
+
+/* ======================= ÉTAT ======================= */
+const KEY="revision-archi-v1";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tab="quiz",filter="all";
+const app=document.getElementById("app");
+
+function points(q){return q.t==="vf"||q.t==="match"?q.s.length:1}
+function scoreOf(q){const r=S[q.id];return r?r.pts:0}
+function totals(list=Q){let got=0,max=0,done=0;list.forEach(q=>{max+=points(q);if(S[q.id]){got+=S[q.id].pts;done++}});return{got,max,done,n:list.length}}
+function updScore(){const t=totals();document.getElementById("score").textContent=`${fmt(t.got)} / ${t.max}`}
+function fmt(n){return String(Math.round(n*10)/10).replace(".",",")}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function filtersHTML(){
+  let h=`<div class="filters"><button class="chip ${filter==="all"?"on":""}" data-f="all">Tout</button><button class="chip ${filter==="err"?"on":""}" data-f="err">Mes erreurs</button>`;
+  for(const p in PARTIES)h+=`<button class="chip ${filter==p?"on":""}" data-f="${p}">${p}. ${PARTIES[p]}</button>`;
+  return h+"</div>";
+}
+function visible(){
+  if(filter==="all")return Q;
+  if(filter==="err")return Q.filter(q=>S[q.id]&&S[q.id].pts<points(q));
+  return Q.filter(q=>q.p==filter);
+}
+
+/* ---- rendu question ---- */
+function badge(q){const r=S[q.id];if(!r)return"";const ok=r.pts>=points(q);return`<span class="badge ${ok?"good":"bad"}">${ok?"Réussi":fmt(r.pts)+" / "+points(q)}</span>`}
+function qHTML(q){
+  const r=S[q.id];let h=`<div class="card" id="c-${q.id}"><div class="meta">${q.ex} · Partie ${q.p}${badge(q)}</div><p class="q">${esc(q.q)}</p>${q.fig||""}`;
+  if(q.t==="qcm"){
+    q.o.forEach((o,i)=>{let c="";if(r){if(i===q.a)c="good";else if(i===r.v)c="bad"}
+      h+=`<button class="opt ${c}" data-q="${q.id}" data-i="${i}" ${r?"disabled":""}>${String.fromCharCode(65+i)}. ${esc(o)}</button>`});
+    if(r)h+=fb(r.pts===1,q.e);
+  }else if(q.t==="vf"){
+    q.s.forEach((s,i)=>{const v=r?r.v[i]:undefined;
+      const cls=b=>v===undefined?"":(b===s[1]?"good":(v===b?"bad":""));
+      h+=`<div class="vf"><p>${String.fromCharCode(97+i)}. ${esc(s[0])}</p><div class="vfb">
+      <button class="opt ${r?cls(true):""}" data-vf="${q.id}" data-i="${i}" data-b="1" ${r?"disabled":""}>Vrai</button>
+      <button class="opt ${r?cls(false):""}" data-vf="${q.id}" data-i="${i}" data-b="0" ${r?"disabled":""}>Faux</button></div>
+      ${r&&s[2]?`<div class="fb ${v===s[1]?"good":"bad"}">${esc(s[2])}</div>`:""}</div>`});
+    if(!r)h+=`<div class="actions"><button class="btn" data-check="${q.id}">Valider</button></div>`;
+  }else if(q.t==="match"){
+    q.s.forEach((s,i)=>{const v=r?r.v[i]:"";
+      h+=`<div class="row"><label>${esc(s[0])}</label><select class="sel" data-m="${q.id}" data-i="${i}" ${r?"disabled":""}><option value="">— choisir —</option>${q.choices.map((c,j)=>`<option value="${j}" ${v===j?"selected":""}>${esc(c)}</option>`).join("")}</select></div>`;
+      if(r&&v!==s[1])h+=`<div class="fb bad">Réponse : ${esc(q.choices[s[1]])}</div>`});
+    if(r){if(q.e)h+=`<div class="fb info">${esc(q.e)}</div>`}
+    else h+=`<div class="actions"><button class="btn" data-check="${q.id}">Valider</button></div>`;
+  }else if(q.t==="num"){
+    h+=`<div class="row"><input class="num" inputmode="decimal" placeholder="Votre réponse" data-n="${q.id}" value="${r?String(r.v).replace(".",","):""}" ${r?"disabled":""}><b>${q.u}</b></div>`;
+    if(r)h+=fb(r.pts===1,q.e,`${String(q.v).replace(".",",")} ${q.u}`);
+    else h+=`<div class="actions"><button class="btn" data-check="${q.id}">Valider</button></div>`;
+  }else if(q.t==="open"){
+    if(!S["show-"+q.id]&&!r)h+=`<div class="actions"><button class="btn ghost" data-show="${q.id}">Voir la correction</button></div>`;
+    else{h+=`<div class="fb info"><b>Correction</b><div class="ans">${esc(q.a)}</div></div>`;
+      if(!r)h+=`<div class="actions"><span style="flex-basis:100%;font-size:.88rem;color:var(--muted)">Ma réponse était :</span><button class="btn ok" data-self="${q.id}" data-v="1">Juste</button><button class="btn" style="background:var(--warn)" data-self="${q.id}" data-v="0.5">À moitié</button><button class="btn ko" data-self="${q.id}" data-v="0">Fausse</button></div>`}
+  }
+  if(r)h+=`<div class="actions"><button class="btn ghost" data-reset="${q.id}">Recommencer</button></div>`;
+  return h+"</div>";
+}
+function fb(ok,expl,ans){return`<div class="fb ${ok?"good":"bad"}"><b>${ok?"Bonne réponse":"Raté"}</b>${!ok&&ans?" — réponse : "+esc(ans):""}${expl?`<div class="ans">${esc(expl)}</div>`:""}</div>`}
+
+/* ---- vues ---- */
+function render(){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  updScore();
+  if(tab==="quiz"){
+    const list=visible();const t=totals(list);
+    let h=filtersHTML()+`<div class="card"><div class="meta">${t.done} / ${t.n} questions faites · ${fmt(t.got)} / ${t.max} pts</div><div class="bar"><i style="width:${t.n?t.done/t.n*100:0}%"></i></div></div>`;
+    if(!list.length)h+=`<div class="card">${filter==="err"?"Aucune erreur enregistrée. Bravo !":"Rien ici."}</div>`;
+    let last=0;list.forEach(q=>{if(q.p!==last&&filter!=="err"){h+=`<h2 style="font-size:1rem;margin:18px 2px 8px;color:var(--accent)">Partie ${q.p} — ${PARTIES[q.p]}</h2>`;last=q.p}h+=qHTML(q)});
+    app.innerHTML=h;
+  }else if(tab==="fiches"){
+    app.innerHTML=FICHES.map(f=>`<div class="card fiche"><div class="meta">Partie ${f.p} — ${PARTIES[f.p]}</div>${f.h}</div>`).join("");
+  }else{
+    const t=totals();const note=t.max?t.got/t.max*20:0;
+    let h=`<div class="card summary"><div class="meta">Note estimée sur les questions faites</div><div class="big">${t.done?fmt(t.got/Math.max(1,Q.filter(q=>S[q.id]).reduce((a,q)=>a+points(q),0))*20):"–"} / 20</div><div class="meta">${t.done} / ${t.n} questions · ${fmt(t.got)} / ${t.max} points au total</div><div class="bar"><i style="width:${note/20*100}%"></i></div></div>`;
+    for(const p in PARTIES){const l=Q.filter(q=>q.p==p);const x=totals(l);
+      h+=`<div class="card"><h3>${p}. ${PARTIES[p]}</h3><div class="meta">${x.done}/${x.n} faites · ${fmt(x.got)} / ${x.max} pts</div><div class="bar"><i style="width:${x.max?x.got/x.max*100:0}%"></i></div></div>`}
+    h+=`<div class="actions"><button class="btn ghost" id="toErr">Revoir mes erreurs</button><button class="btn ko" id="resetAll">Tout effacer</button></div>`;
+    app.innerHTML=h;
+  }
+}
+const byId=id=>Q.find(q=>q.id===id);
+function rerender(id){const el=document.getElementById("c-"+id);const q=byId(id);if(el&&!(filter==="err")){el.outerHTML=qHTML(q);updScore()}else render()}
+const pending={};
+
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.f){filter=b.dataset.f;render();window.scrollTo(0,0);return}
+  if(b.dataset.q){const q=byId(b.dataset.q),i=+b.dataset.i;S[q.id]={v:i,pts:i===q.a?1:0};save();rerender(q.id);return}
+  if(b.dataset.vf){const id=b.dataset.vf;pending[id]=pending[id]||{};pending[id][b.dataset.i]=b.dataset.b==="1";
+    b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));return}
+  if(b.dataset.check){const q=byId(b.dataset.check);
+    if(q.t==="vf"){const p=pending[q.id]||{};if(Object.keys(p).length<q.s.length){alert("Répondez à toutes les affirmations.");return}
+      const v=q.s.map((_,i)=>p[i]);S[q.id]={v,pts:v.filter((x,i)=>x===q.s[i][1]).length}}
+    else if(q.t==="match"){const sels=[...document.querySelectorAll(`select[data-m="${q.id}"]`)];
+      if(sels.some(s=>s.value==="")){alert("Complétez toutes les lignes.");return}
+      const v=sels.map(s=>+s.value);S[q.id]={v,pts:v.filter((x,i)=>x===q.s[i][1]).length}}
+    else if(q.t==="num"){const raw=document.querySelector(`input[data-n="${q.id}"]`).value.replace(",",".").replace(/[^\d.\-]/g,"");
+      if(raw===""){alert("Entrez une valeur.");return}const v=parseFloat(raw);S[q.id]={v,pts:Math.abs(v-q.v)<0.001?1:0}}
+    delete pending[q.id];save();rerender(q.id);return}
+  if(b.dataset.show){S["show-"+b.dataset.show]=1;save();rerender(b.dataset.show);return}
+  if(b.dataset.self){const id=b.dataset.self;S[id]={v:"self",pts:+b.dataset.v};save();rerender(id);return}
+  if(b.dataset.reset){const id=b.dataset.reset;delete S[id];delete S["show-"+id];delete pending[id];save();rerender(id);return}
+  if(b.id==="toErr"){tab="quiz";filter="err";render();window.scrollTo(0,0);return}
+  if(b.id==="resetAll"){if(confirm("Effacer toute la progression ?")){S={};save();render()}return}
+});
+document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.tab;render();window.scrollTo(0,0)});
+render();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
